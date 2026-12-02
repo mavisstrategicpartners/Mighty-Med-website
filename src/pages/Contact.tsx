@@ -137,11 +137,11 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="mt-7 w-full sm:w-auto rounded-full bg-mm-green px-8 py-3.5 font-semibold text-white hover:bg-mm-green-dark transition-colors"
+              className="mt-7 w-full sm:w-auto rounded-full bg-mm-green-dark px-8 py-3.5 font-semibold text-white hover:bg-mm-green-darker transition-colors"
             >
               Send Message
             </button>
-            <p className="mt-3 text-xs text-mm-ink/40">
+            <p className="mt-3 text-xs text-mm-ink/65">
               This form opens your email app with your message pre-filled. To collect messages directly on
               the server instead, connect an email service (such as Formspree or EmailJS) to this form.
             </p>

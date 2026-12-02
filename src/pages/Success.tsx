@@ -50,9 +50,9 @@ export default function Success() {
       <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-mm-green/15 text-mm-green">
         <CheckCircle2 size={44} strokeWidth={2} />
       </div>
-      <span className="mt-6 inline-block text-xs font-bold uppercase tracking-[0.3em] text-mm-blue">Quote received</span>
+      <span className="mt-6 inline-block text-xs font-bold uppercase tracking-[0.3em] text-mm-blue-dark">Quote received</span>
       <h1 className="mt-2 font-heading text-4xl text-mm-ink md:text-5xl">Thanks — we've got it.</h1>
-      <p className="mx-auto mt-3 max-w-lg text-mm-ink/60">
+      <p className="mx-auto mt-3 max-w-lg text-mm-ink/65">
         Your reference is <b>{reference}</b>. A PDF quotation has been sent to <b>{site.email}</b>
         {quote?.customer?.email ? (
           <>
@@ -65,7 +65,7 @@ export default function Success() {
 
       {quote && (
         <div className="mx-auto mt-8 max-w-xl rounded-3xl bg-white p-6 text-left shadow-sm ring-1 ring-black/5">
-          <div className="text-xs font-bold uppercase tracking-widest text-mm-ink/50">Summary</div>
+          <div className="text-xs font-bold uppercase tracking-widest text-mm-ink/65">Summary</div>
           <div className="mt-3 space-y-2 text-sm">
             {quote.items.map((i, ix) => (
               <div key={ix} className="flex justify-between border-b border-black/5 pb-1">
@@ -88,7 +88,7 @@ export default function Success() {
           <button
             onClick={onDownload}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-full bg-mm-blue px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-mm-blue-dark disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-mm-blue-dark px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-mm-blue-darker disabled:opacity-60"
           >
             <Download size={16} /> {busy ? 'Preparing…' : 'Download PDF'}
           </button>

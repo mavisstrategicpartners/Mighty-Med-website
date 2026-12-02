@@ -112,7 +112,7 @@ export default function Home() {
             </p>
           </div>
           <div className="flex gap-4">
-            <a href={site.phoneHref} className="rounded-full bg-mm-green px-7 py-3.5 font-semibold text-white hover:bg-mm-green-dark transition-colors">
+            <a href={site.phoneHref} className="rounded-full bg-mm-green-dark px-7 py-3.5 font-semibold text-white hover:bg-mm-green-darker transition-colors">
               Call Us
             </a>
             <Link to="/contact" className="rounded-full border-2 border-white/30 px-7 py-3.5 font-semibold text-white hover:bg-white/10 transition-colors">

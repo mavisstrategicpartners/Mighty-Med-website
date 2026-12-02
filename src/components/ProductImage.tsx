@@ -27,7 +27,7 @@ export default function ProductImage({
 
   if (!src || failed) {
     return (
-      <div className="flex h-full w-full items-center justify-center rounded-xl bg-neutral-100 text-mm-ink/30">
+      <div className="flex h-full w-full items-center justify-center rounded-xl bg-neutral-100 text-mm-ink/65">
         <span className={`${fallbackText} uppercase tracking-widest`}>No image</span>
       </div>
     )

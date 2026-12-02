@@ -80,7 +80,7 @@ export default function Navbar() {
                       />
                       <span>
                         <span className="block text-sm font-semibold text-mm-ink">{c.shortName}</span>
-                        <span className="block text-xs text-mm-ink/50 line-clamp-1">{c.summary}</span>
+                        <span className="block text-xs text-mm-ink/65 line-clamp-1">{c.summary}</span>
                       </span>
                     </Link>
                   ))}
@@ -121,7 +121,7 @@ export default function Navbar() {
           </Link>
           <a
             href={site.phoneHref}
-            className="hidden md:inline-block rounded-full bg-mm-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-mm-green-dark transition-colors"
+            className="hidden md:inline-block rounded-full bg-mm-green-dark px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-mm-green-darker transition-colors"
           >
             Call {site.phone}
           </a>
@@ -165,7 +165,7 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setMobileCatsOpen((v) => !v)}
                   aria-label="Toggle categories"
-                  className="p-2 text-mm-ink/60"
+                  className="p-2 text-mm-ink/65"
                 >
                   <ChevronDown className={`h-4 w-4 transition-transform ${mobileCatsOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -188,7 +188,7 @@ export default function Navbar() {
             <Link to="/cart" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-mm-ink/80 border-b border-black/5">
               Cart {count > 0 ? `(${count})` : ''}
             </Link>
-            <a href={site.phoneHref} className="mt-4 mb-2 rounded-full bg-mm-green px-5 py-3 text-center text-sm font-semibold text-white">
+            <a href={site.phoneHref} className="mt-4 mb-2 rounded-full bg-mm-green-dark px-5 py-3 text-center text-sm font-semibold text-white hover:bg-mm-green-darker">
               Call {site.phone}
             </a>
           </div>

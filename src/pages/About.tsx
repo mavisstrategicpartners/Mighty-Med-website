@@ -65,8 +65,8 @@ export default function About() {
               ['Environmentally Friendly Range', 'Biodegradable cleaning products including eco detergents.'],
             ].map(([title, body]) => (
               <div key={title} className="bg-white rounded-2xl p-6 border border-black/5 shadow-sm">
-                <h3 className="font-bold text-mm-ink mb-2">{title}</h3>
-                <p className="text-sm text-mm-ink/60 leading-relaxed">{body}</p>
+                <h2 className="font-bold text-mm-ink mb-2">{title}</h2>
+                <p className="text-sm text-mm-ink/65 leading-relaxed">{body}</p>
               </div>
             ))}
           </div>
@@ -78,10 +78,10 @@ export default function About() {
         <div className="container-page flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
             <h2 className="text-xl font-bold text-mm-ink">Visit or contact us</h2>
-            <p className="text-mm-ink/60 mt-1">{site.address}</p>
+            <p className="text-mm-ink/65 mt-1">{site.address}</p>
           </div>
           <div className="flex gap-3">
-            <a href={site.phoneHref} className="rounded-full bg-mm-blue px-6 py-3 font-semibold text-white hover:bg-mm-blue-dark transition-colors">
+            <a href={site.phoneHref} className="rounded-full bg-mm-blue-dark px-6 py-3 font-semibold text-white hover:bg-mm-blue-darker transition-colors">
               {site.phone}
             </a>
             <a href={`mailto:${site.email}`} className="rounded-full border-2 border-mm-blue/30 px-6 py-3 font-semibold text-mm-blue-dark hover:bg-mm-blue/5 transition-colors">

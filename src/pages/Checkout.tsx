@@ -122,9 +122,9 @@ export default function Checkout() {
     <section className="container-page max-w-4xl py-16">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.3em] text-mm-blue">Request a quotation</span>
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-mm-blue-dark">Request a quotation</span>
           <h1 className="mt-2 font-heading text-4xl text-mm-ink">Send us your list</h1>
-          <p className="mt-2 max-w-xl text-mm-ink/60">
+          <p className="mt-2 max-w-xl text-mm-ink/65">
             Fill in your details and we'll email you a PDF quotation and get back to you shortly.
           </p>
         </div>
@@ -135,8 +135,8 @@ export default function Checkout() {
 
       {items.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-black/10 bg-neutral-50 p-12 text-center">
-          <p className="text-mm-ink/60">Your cart is empty.</p>
-          <Link to="/products" className="mt-6 inline-block rounded-full bg-mm-blue px-6 py-3 text-sm font-bold text-white">
+          <p className="text-mm-ink/65">Your cart is empty.</p>
+          <Link to="/products" className="mt-6 inline-block rounded-full bg-mm-blue-dark px-6 py-3 text-sm font-bold text-white hover:bg-mm-blue-darker transition-colors">
             Browse Products
           </Link>
         </div>
@@ -162,24 +162,24 @@ export default function Checkout() {
             {err && <p className="rounded-xl bg-mm-red/10 px-4 py-3 text-sm font-semibold text-mm-red">{err}</p>}
             <button
               disabled={loading}
-              className="w-full rounded-full bg-mm-green px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-mm-green-dark disabled:opacity-60"
+              className="w-full rounded-full bg-mm-green-dark px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-mm-green-darker disabled:opacity-60"
             >
               {loading ? 'Sending quote…' : 'Send my quote'}
             </button>
-            <p className="text-center text-xs text-mm-ink/50">
+            <p className="text-center text-xs text-mm-ink/65">
               Your PDF quote will be emailed to <b>{site.email}</b> and to you.
             </p>
           </form>
 
           <aside className="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-            <h3 className="font-heading text-xl text-mm-ink">Your items ({items.length})</h3>
+            <h2 className="font-heading text-xl text-mm-ink">Your items ({items.length})</h2>
             <div className="mt-4 space-y-3 text-sm">
               {items.map((i) => (
                 <div key={i.id} className="flex justify-between gap-3 border-b border-black/5 pb-2">
                   <div className="min-w-0">
                     <div className="truncate font-semibold text-mm-ink">{i.name}</div>
                     {describeSelection(i.variant) && <div className="text-xs text-mm-ink/70">{describeSelection(i.variant)}</div>}
-                    <div className="text-xs text-mm-ink/50">
+                    <div className="text-xs text-mm-ink/65">
                       {i.qty} × {formatZAR(i.price)}
                     </div>
                   </div>

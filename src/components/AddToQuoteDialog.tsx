@@ -50,7 +50,7 @@ export default function AddToQuoteDialog({ product, mode, onCancel, onConfirm }:
           <div>
             <div className="text-xs font-bold uppercase tracking-[0.25em] text-mm-blue">Choose options</div>
             <h3 className="mt-2 font-heading text-xl leading-tight text-mm-ink">{product.name}</h3>
-            {product.sku && <div className="mt-1 text-xs text-mm-ink/50">SKU: {product.sku}</div>}
+            {product.sku && <div className="mt-1 text-xs text-mm-ink/65">SKU: {product.sku}</div>}
           </div>
           <button
             type="button"
@@ -94,13 +94,13 @@ export default function AddToQuoteDialog({ product, mode, onCancel, onConfirm }:
             />
           </label>
           <div className="text-right">
-            <div className="text-xs text-mm-ink/50">Price</div>
+            <div className="text-xs text-mm-ink/65">Price</div>
             <div className="font-bold text-mm-ink">
               {formatZAR(product.price)}
-              {product.price > 0 && <span className="text-xs font-normal text-mm-ink/50"> each</span>}
+              {product.price > 0 && <span className="text-xs font-normal text-mm-ink/65"> each</span>}
             </div>
             {product.price > 0 && qty > 1 && (
-              <div className="text-xs text-mm-ink/60">Total: {formatZAR(product.price * qty)}</div>
+              <div className="text-xs text-mm-ink/65">Total: {formatZAR(product.price * qty)}</div>
             )}
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function AddToQuoteDialog({ product, mode, onCancel, onConfirm }:
           <button
             type="button"
             onClick={confirm}
-            className="rounded-full bg-mm-green px-4 py-2 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-mm-green-dark"
+            className="rounded-full bg-mm-green-dark px-4 py-2 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-mm-green-darker"
           >
             {mode === 'quote' ? 'Add & Request Quote' : 'Add to Quote'}
           </button>

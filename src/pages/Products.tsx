@@ -92,12 +92,12 @@ export default function Products() {
       </section>
 
       <section className="container-page py-12">
-        <div className="mb-6 text-sm text-mm-ink/60">
+        <div className="mb-6 text-sm text-mm-ink/65">
           Showing {Math.min(visible, filtered.length)} of {filtered.length} products
         </div>
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-black/10 bg-neutral-50 p-16 text-center">
-            <h3 className="font-heading text-2xl text-mm-ink">No products match your search.</h3>
+            <h2 className="font-heading text-2xl text-mm-ink">No products match your search.</h2>
           </div>
         ) : (
           <>
@@ -180,13 +180,13 @@ function ProductCard({ product }: { product: Product }) {
           >
             {product.name}
           </Link>
-          {product.sku && <div className="mt-2 text-[11px] text-mm-ink/50">SKU: {product.sku}</div>}
+          {product.sku && <div className="mt-2 text-[11px] text-mm-ink/65">SKU: {product.sku}</div>}
           <div className="mt-3 font-bold text-lg text-mm-ink">{formatZAR(product.price)}</div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button
               onClick={onAdd}
               className={`rounded-full px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-white transition ${
-                added ? 'bg-mm-green-dark' : 'bg-mm-green hover:bg-mm-green-dark'
+                added ? 'bg-mm-green-darker' : 'bg-mm-green-dark hover:bg-mm-green-darker'
               }`}
             >
               {added ? 'Added ✓' : 'Add to Quote'}

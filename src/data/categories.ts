@@ -403,7 +403,11 @@ export const categories: Category[] = [
     slug: 'environmentally-friendly',
     name: 'Environmentally Friendly Range',
     shortName: 'Eco-Friendly',
-    color: 'mm-green',
+    // mm-green-dark, not mm-green: this value is used as a solid badge
+    // background with white text (ProductDetail/Products category pill),
+    // and mm-green itself only passes WCAG AA contrast with white text
+    // once darkened — see mm-green-dark's comment in index.css.
+    color: 'mm-green-dark',
     summary:
       'A dedicated range of biodegradable, eco-conscious cleaning products including handwasheco, laundryeco, geneco and disheco.',
     heroImage: '/images/hero/chemical.jpg',

@@ -6,14 +6,23 @@
 
   --color-mm-blue: #3f93c4;
   --color-mm-blue-dark: #2b6f9c;
+  --color-mm-blue-darker: #1f5276;
   --color-mm-green: #5bb24a;
-  --color-mm-green-dark: #468f39;
+  /* Darkened from #468f39 to meet WCAG AA 4.5:1 contrast — used both as small
+     text on white and as the background behind white button text, so one
+     accessible value covers both (contrast is symmetric either way). */
+  --color-mm-green-dark: #3a7a2f;
+  --color-mm-green-darker: #2f6b22;
   --color-mm-ink: #1c2430;
 
-  --color-mm-pink: #e6287a;
-  --color-mm-red: #e4322f;
-  --color-mm-skyblue: #3fb0e6;
-  --color-mm-orange: #f08a1e;
+  /* Category accent colors, darkened from their original values where needed
+     so each one passes WCAG AA 4.5:1 both as a white-text badge background
+     (category tags) and as text-on-white (form errors, borders). mm-purple
+     and mm-black already passed and are unchanged. */
+  --color-mm-pink: #da196c;
+  --color-mm-red: #db201c;
+  --color-mm-skyblue: #1679a9;
+  --color-mm-orange: #b1610c;
   --color-mm-purple: #7b5fc7;
   --color-mm-black: #1a1a1a;
 }

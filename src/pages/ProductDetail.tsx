@@ -22,7 +22,7 @@ export default function ProductDetail() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center">
         <h1 className="font-heading text-3xl text-mm-ink">Product not found</h1>
-        <p className="mt-3 text-sm text-mm-ink/60">This item may have been renamed or removed from the catalogue.</p>
+        <p className="mt-3 text-sm text-mm-ink/65">This item may have been renamed or removed from the catalogue.</p>
         <Link
           to="/products"
           className="mt-8 inline-block rounded-full bg-mm-ink px-8 py-3 text-sm font-bold uppercase tracking-wider text-white"
@@ -67,11 +67,11 @@ export default function ProductDetail() {
         <div className="container-page py-5">
           <button
             onClick={() => navigate('/products')}
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-mm-ink/60 transition hover:text-mm-blue"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-mm-ink/65 transition hover:text-mm-blue"
           >
             <ArrowLeft size={14} /> Back
           </button>
-          <nav className="mt-2 text-xs text-mm-ink/50">
+          <nav className="mt-2 text-xs text-mm-ink/65">
             <Link to="/products" className="hover:text-mm-blue">
               Products
             </Link>
@@ -96,7 +96,7 @@ export default function ProductDetail() {
               {product.category}
             </span>
             <h1 className="mt-3 font-heading text-3xl leading-tight text-mm-ink md:text-4xl">{product.name}</h1>
-            {product.sku && <div className="mt-2 text-sm text-mm-ink/50">SKU: {product.sku}</div>}
+            {product.sku && <div className="mt-2 text-sm text-mm-ink/65">SKU: {product.sku}</div>}
             <div className="mt-4 font-heading text-2xl text-mm-ink">{formatZAR(product.price)}</div>
             {product.description && <p className="mt-4 leading-relaxed text-mm-ink/70">{product.description}</p>}
 
@@ -110,7 +110,7 @@ export default function ProductDetail() {
               <button
                 onClick={onAdd}
                 className={`rounded-full px-5 py-3 text-sm font-bold uppercase tracking-widest text-white transition ${
-                  added ? 'bg-mm-green-dark' : 'bg-mm-green hover:bg-mm-green-dark'
+                  added ? 'bg-mm-green-darker' : 'bg-mm-green-dark hover:bg-mm-green-darker'
                 }`}
               >
                 {added ? 'Added ✓' : 'Add to Quote'}

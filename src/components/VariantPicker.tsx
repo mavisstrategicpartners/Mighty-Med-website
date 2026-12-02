@@ -47,7 +47,7 @@ export default function VariantPicker({ groups, value, onChange, missing = [], c
           </fieldset>
         )
       })}
-      <div className="text-xs text-mm-ink/60">
+      <div className="text-xs text-mm-ink/65">
         Selected: <span className="font-semibold text-mm-ink">{summary || 'nothing yet'}</span>
       </div>
     </div>

@@ -13,7 +13,7 @@ export default function Cart() {
     <section className="container-page py-16">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.3em] text-mm-blue">Your quote basket</span>
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-mm-blue-dark">Your quote basket</span>
           <h1 className="mt-2 font-heading text-4xl text-mm-ink">Cart</h1>
         </div>
       </div>
@@ -24,13 +24,13 @@ export default function Cart() {
             <ShoppingCart size={36} strokeWidth={1.6} />
           </div>
           <h2 className="mt-6 font-heading text-3xl text-mm-ink">Your cart is empty</h2>
-          <p className="mx-auto mt-3 max-w-md text-mm-ink/60">
+          <p className="mx-auto mt-3 max-w-md text-mm-ink/65">
             Nothing here yet — start browsing our catalogue and add products to build a quote.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 rounded-full bg-mm-blue px-6 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-mm-blue-dark"
+              className="inline-flex items-center gap-2 rounded-full bg-mm-blue-dark px-6 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-mm-blue-darker"
             >
               Browse products <ArrowRight size={16} />
             </Link>
@@ -46,7 +46,7 @@ export default function Cart() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-semibold text-mm-ink">{i.name}</div>
-                  {i.sku && <div className="text-xs text-mm-ink/50">SKU: {i.sku}</div>}
+                  {i.sku && <div className="text-xs text-mm-ink/65">SKU: {i.sku}</div>}
                   {groupsFor(productIdOf(i)).length > 0 ? (
                     <div className="mt-1 flex flex-wrap gap-2">
                       {groupsFor(productIdOf(i)).map((g) => (
@@ -70,7 +70,7 @@ export default function Cart() {
                   ) : (
                     describeSelection(i.variant) && <div className="text-xs text-mm-ink/70">{describeSelection(i.variant)}</div>
                   )}
-                  <div className="text-sm text-mm-ink/60">{formatZAR(i.price)} each</div>
+                  <div className="text-sm text-mm-ink/65">{formatZAR(i.price)} each</div>
                 </div>
                 <input
                   type="number"
@@ -87,13 +87,13 @@ export default function Cart() {
             ))}
           </div>
           <div className="mt-6 flex items-center justify-between">
-            <button onClick={clear} className="text-sm text-mm-ink/60 hover:underline">
+            <button onClick={clear} className="text-sm text-mm-ink/65 hover:underline">
               Clear cart
             </button>
             <div className="text-right">
-              <div className="text-sm text-mm-ink/60">Estimated total</div>
+              <div className="text-sm text-mm-ink/65">Estimated total</div>
               <div className="font-heading text-3xl text-mm-ink">{formatZAR(total)}</div>
-              <div className="mt-1 text-xs text-mm-ink/50">Items marked "Request Quote" are priced on request.</div>
+              <div className="mt-1 text-xs text-mm-ink/65">Items marked "Request Quote" are priced on request.</div>
             </div>
           </div>
           <div className="mt-6 flex flex-wrap justify-end gap-3">
@@ -105,7 +105,7 @@ export default function Cart() {
             </Link>
             <Link
               to="/checkout"
-              className="rounded-full bg-mm-blue px-8 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-mm-blue-dark"
+              className="rounded-full bg-mm-blue-dark px-8 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-mm-blue-darker"
             >
               Request quote
             </Link>

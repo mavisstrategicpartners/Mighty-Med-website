@@ -52,13 +52,13 @@ export default function CategoryPage() {
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-neutral-50 border border-black/5 p-7">
             <div>
-              <h3 className="font-bold text-mm-ink">Need a full quote or spec sheet?</h3>
-              <p className="text-sm text-mm-ink/60 mt-1">
+              <h2 className="font-bold text-mm-ink">Need a full quote or spec sheet?</h2>
+              <p className="text-sm text-mm-ink/65 mt-1">
                 Call {site.phone} or email us and we'll put together pricing for your business.
               </p>
             </div>
             <div className="flex gap-3 shrink-0">
-              <a href={site.phoneHref} className="rounded-full bg-mm-blue px-6 py-3 font-semibold text-white hover:bg-mm-blue-dark transition-colors">
+              <a href={site.phoneHref} className="rounded-full bg-mm-blue-dark px-6 py-3 font-semibold text-white hover:bg-mm-blue-darker transition-colors">
                 Call Us
               </a>
               <Link to="/contact" className="rounded-full border-2 border-mm-blue/30 px-6 py-3 font-semibold text-mm-blue-dark hover:bg-mm-blue/5 transition-colors">
@@ -71,7 +71,7 @@ export default function CategoryPage() {
 
       <section className="py-14 bg-neutral-50 border-t border-black/5">
         <div className="container-page">
-          <h3 className="text-xl font-bold text-mm-ink mb-6">Browse other categories</h3>
+          <h2 className="text-xl font-bold text-mm-ink mb-6">Browse other categories</h2>
           <div className="flex flex-wrap gap-3">
             {otherCategories.map((c) => (
               <Link
