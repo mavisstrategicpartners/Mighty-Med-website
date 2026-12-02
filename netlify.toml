@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# SPA fallback: let the React Router app handle client-side routes.
+# This must NOT intercept /api/* (the quote-email function) — Netlify
+# already runs redirects after functions/headers are matched, but we
+# exclude it explicitly for clarity and safety.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
