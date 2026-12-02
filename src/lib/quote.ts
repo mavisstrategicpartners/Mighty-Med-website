@@ -1,5 +1,12 @@
-import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
+import { jsPDF } from 'jspdf'
+// Side-effect import: patches jsPDF.prototype.autoTable directly, called as
+// doc.autoTable(...) below. This avoids jspdf-autotable's default-export
+// interop, which breaks under Vite's production (Rollup) build — its
+// package has no "import" export condition, so the dev server (esbuild)
+// and the prod build resolve the module differently, and the named default
+// import ends up double-wrapped (manifests as "(0 , X.default) is not a
+// function" only in production, never in `npm run dev`).
+import 'jspdf-autotable'
 import { site } from '../data/site'
 
 interface QuoteInput {
@@ -73,7 +80,8 @@ export async function buildQuotePdf(quote: QuoteInput) {
 
   const startY = 156 + lines.length * 14 + 20
 
-  autoTable(doc, {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ;(doc as any).autoTable({
     startY,
     head: [['#', 'Item', 'SKU', 'Qty', 'Unit price', 'Subtotal']],
     body: quote.items.map((i, ix) => [
