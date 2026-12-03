@@ -46,24 +46,25 @@ export default function Contact() {
         eyebrow="Contact Us"
         title="Get in touch"
         description="Have a question or need a quote? Send us a message or reach out directly — we're happy to help."
+        image="/images/hero/dispensers.jpg"
       />
 
       <section className="py-16 md:py-24 bg-white">
         <div className="container-page grid md:grid-cols-5 gap-10">
           <div className="md:col-span-2 space-y-8">
             <div>
-              <h2 className="font-bold text-mm-ink text-lg mb-1">Address</h2>
+              <h2 className="font-heading text-lg text-mm-ink mb-1">Address</h2>
               <p className="text-mm-ink/65">{site.address}</p>
             </div>
             <div>
-              <h2 className="font-bold text-mm-ink text-lg mb-1">Phone</h2>
+              <h2 className="font-heading text-lg text-mm-ink mb-1">Phone</h2>
               <a href={site.phoneHref} className="text-mm-blue-dark hover:underline">{site.phone}</a>
             </div>
             <div>
-              <h2 className="font-bold text-mm-ink text-lg mb-1">Email</h2>
+              <h2 className="font-heading text-lg text-mm-ink mb-1">Email</h2>
               <a href={`mailto:${site.email}`} className="text-mm-blue-dark hover:underline break-all">{site.email}</a>
             </div>
-            <div className="rounded-2xl overflow-hidden border border-black/5 h-64">
+            <div className="rounded-2xl overflow-hidden border border-black/5 h-64 shadow-sm">
               <iframe
                 title="Mighty Med location"
                 className="w-full h-full"
@@ -74,8 +75,8 @@ export default function Contact() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate className="md:col-span-3 bg-neutral-50 rounded-2xl p-7 md:p-9 border border-black/5">
-            <h2 className="font-bold text-mm-ink text-xl mb-6">Send us a message</h2>
+          <form onSubmit={handleSubmit} noValidate className="md:col-span-3 card-surface p-7 md:p-9">
+            <h2 className="font-heading text-xl text-mm-ink mb-6">Send us a message</h2>
 
             {status === 'sent' && (
               <div className="mb-6 rounded-xl bg-mm-green/10 border border-mm-green/30 px-4 py-3 text-sm text-mm-green-dark">
@@ -135,10 +136,7 @@ export default function Contact() {
               {errors.message && <p className="mt-1 text-xs text-mm-red">{errors.message}</p>}
             </div>
 
-            <button
-              type="submit"
-              className="mt-7 w-full sm:w-auto rounded-full bg-mm-green-dark px-8 py-3.5 font-semibold text-white hover:bg-mm-green-darker transition-colors"
-            >
+            <button type="submit" className="btn-primary mt-7 w-full sm:w-auto">
               Send Message
             </button>
             <p className="mt-3 text-xs text-mm-ink/65">

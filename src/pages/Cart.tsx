@@ -13,8 +13,8 @@ export default function Cart() {
     <section className="container-page py-16">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.3em] text-mm-blue-dark">Your quote basket</span>
-          <h1 className="mt-2 font-heading text-4xl text-mm-ink">Cart</h1>
+          <span className="eyebrow text-mm-blue-dark">Your quote basket</span>
+          <h1 className="mt-3 font-heading text-4xl text-mm-ink">Cart</h1>
         </div>
       </div>
 
@@ -28,10 +28,7 @@ export default function Cart() {
             Nothing here yet — start browsing our catalogue and add products to build a quote.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 rounded-full bg-mm-blue-dark px-6 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-mm-blue-darker"
-            >
+            <Link to="/products" className="btn-primary">
               Browse products <ArrowRight size={16} />
             </Link>
           </div>
@@ -97,16 +94,10 @@ export default function Cart() {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap justify-end gap-3">
-            <Link
-              to="/products"
-              className="rounded-full border border-mm-ink bg-white px-6 py-3 text-sm font-bold uppercase tracking-widest text-mm-ink hover:bg-mm-ink hover:text-white"
-            >
+            <Link to="/products" className="btn-outline-dark">
               Continue shopping
             </Link>
-            <Link
-              to="/checkout"
-              className="rounded-full bg-mm-blue-dark px-8 py-3 text-sm font-bold uppercase tracking-widest text-white hover:bg-mm-blue-darker"
-            >
+            <Link to="/checkout" className="btn-primary">
               Request quote
             </Link>
           </div>

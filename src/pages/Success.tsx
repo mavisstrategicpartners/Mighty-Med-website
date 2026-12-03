@@ -85,18 +85,11 @@ export default function Success() {
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         {quote && (
-          <button
-            onClick={onDownload}
-            disabled={busy}
-            className="inline-flex items-center gap-2 rounded-full bg-mm-blue-dark px-6 py-3 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-mm-blue-darker disabled:opacity-60"
-          >
+          <button onClick={onDownload} disabled={busy} className="btn-primary disabled:opacity-60">
             <Download size={16} /> {busy ? 'Preparing…' : 'Download PDF'}
           </button>
         )}
-        <Link
-          to="/products"
-          className="rounded-full border border-mm-ink px-6 py-3 text-sm font-bold uppercase tracking-widest text-mm-ink hover:bg-mm-ink hover:text-white"
-        >
+        <Link to="/products" className="btn-outline-dark">
           Keep browsing
         </Link>
       </div>

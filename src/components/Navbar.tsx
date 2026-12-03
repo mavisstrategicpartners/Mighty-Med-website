@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ShoppingCart, ChevronDown } from 'lucide-react'
+import { ShoppingCart, ChevronDown, FileText } from 'lucide-react'
 import { site } from '../data/site'
 import { categories } from '../data/products'
 import { useCart } from '../context/CartContext'
@@ -11,6 +11,23 @@ const links = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/contact', label: 'Contact Us' },
 ]
+
+function NavItem({ to, label, end }: { to: string; label: string; end?: boolean }) {
+  return (
+    <NavLink to={to} end={end} className="group relative text-[15px] font-medium text-mm-ink/80 transition-colors hover:text-mm-ink">
+      {({ isActive }) => (
+        <>
+          <span className={isActive ? 'text-mm-blue-darker' : ''}>{label}</span>
+          <span
+            className={`absolute -bottom-1.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-mm-green-dark to-mm-blue-dark transition-transform duration-200 group-hover:scale-x-100 ${
+              isActive ? 'scale-x-100' : ''
+            }`}
+          />
+        </>
+      )}
+    </NavLink>
+  )
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -29,43 +46,43 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-black/5 shadow-sm">
-      <div className="container-page flex items-center justify-between h-20">
-        <NavLink to="/" className="flex items-center gap-2 shrink-0" onClick={() => setOpen(false)}>
-          <img src="/images/brand/mightymed-logo.png" alt="Mighty Med logo" className="h-10 md:h-12 w-auto" />
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 shadow-sm backdrop-blur-md">
+      <div className="container-page flex h-20 items-center justify-between">
+        <NavLink to="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
+          <img src="/images/brand/mightymed-logo.png" alt="Mighty Med logo" className="h-10 w-auto md:h-12" />
         </NavLink>
 
-        <nav className="hidden md:flex items-center gap-8">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              `text-[15px] font-medium transition-colors ${isActive ? 'text-mm-blue' : 'text-mm-ink/80 hover:text-mm-blue'}`
-            }
-          >
-            Home
-          </NavLink>
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              `text-[15px] font-medium transition-colors ${isActive ? 'text-mm-blue' : 'text-mm-ink/80 hover:text-mm-blue'}`
-            }
-          >
-            About Us
-          </NavLink>
+        <nav className="hidden items-center gap-9 md:flex">
+          <NavItem to="/" label="Home" end />
+          <NavItem to="/about" label="About Us" />
 
           <div className="relative" onMouseEnter={enterMenu} onMouseLeave={leaveMenu}>
             <NavLink
               to="/products"
-              className={`inline-flex items-center gap-1 text-[15px] font-medium transition-colors ${
-                pathname.startsWith('/products') || menuOpen ? 'text-mm-blue' : 'text-mm-ink/80 hover:text-mm-blue'
+              className={`group relative inline-flex items-center gap-1 text-[15px] font-medium transition-colors ${
+                pathname.startsWith('/products') || menuOpen ? 'text-mm-blue-darker' : 'text-mm-ink/80 hover:text-mm-ink'
               }`}
             >
               Products
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
+              <span
+                className={`absolute -bottom-1.5 left-0 h-[2px] w-[calc(100%-18px)] origin-left bg-gradient-to-r from-mm-green-dark to-mm-blue-dark transition-transform duration-200 ${
+                  pathname.startsWith('/products') || menuOpen ? 'scale-x-100' : 'scale-x-0'
+                }`}
+              />
             </NavLink>
             {menuOpen && (
-              <div className="absolute left-1/2 top-full z-40 mt-3 w-[560px] -translate-x-1/2 rounded-2xl border border-black/5 bg-white p-4 shadow-xl">
+              <div className="absolute left-1/2 top-full z-40 mt-4 w-[640px] -translate-x-1/2 rounded-2xl border border-black/5 bg-white p-5 shadow-2xl">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="eyebrow text-mm-ink/50">Shop by category</span>
+                  <Link
+                    to="/products"
+                    onClick={() => setMenuOpen(false)}
+                    className="text-xs font-bold uppercase tracking-widest text-mm-blue-darker hover:underline"
+                  >
+                    View full catalogue →
+                  </Link>
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   {categories.map((c) => (
                     <Link
@@ -75,63 +92,53 @@ export default function Navbar() {
                       className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-neutral-50"
                     >
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ background: `var(--color-${c.color})` }}
+                        className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-cover bg-center ring-1 ring-black/5"
+                        style={{ backgroundImage: `url(${c.image})` }}
+                        aria-hidden
                       />
                       <span>
-                        <span className="block text-sm font-semibold text-mm-ink">{c.shortName}</span>
-                        <span className="block text-xs text-mm-ink/65 line-clamp-1">{c.summary}</span>
+                        <span className="flex items-center gap-1.5">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: `var(--color-${c.color})` }} />
+                          <span className="block text-sm font-semibold text-mm-ink">{c.shortName}</span>
+                        </span>
+                        <span className="mt-0.5 block line-clamp-1 text-xs text-mm-ink/60">{c.summary}</span>
                       </span>
                     </Link>
                   ))}
                 </div>
-                <Link
-                  to="/products"
-                  onClick={() => setMenuOpen(false)}
-                  className="mt-3 block rounded-xl bg-mm-ink/5 px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-mm-ink hover:bg-mm-ink hover:text-white"
-                >
-                  View full catalogue →
-                </Link>
               </div>
             )}
           </div>
 
-          {links.slice(2).map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className={({ isActive }) =>
-                `text-[15px] font-medium transition-colors ${isActive ? 'text-mm-blue' : 'text-mm-ink/80 hover:text-mm-blue'}`
-              }
-            >
-              {l.label}
-            </NavLink>
-          ))}
+          <NavItem to="/gallery" label="Gallery" />
+          <NavItem to="/contact" label="Contact Us" />
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Link to="/cart" className="relative hidden sm:inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-2 text-sm font-semibold text-mm-ink hover:border-mm-blue hover:text-mm-blue" aria-label="View cart">
+        <div className="flex items-center gap-2.5">
+          <Link
+            to="/cart"
+            className="relative hidden items-center gap-1.5 rounded-full border border-black/10 px-3.5 py-2 text-sm font-semibold text-mm-ink transition-colors hover:border-mm-blue hover:text-mm-blue-darker sm:inline-flex"
+            aria-label="View cart"
+          >
             <ShoppingCart size={16} strokeWidth={2.2} />
-            Cart
+            <span className="hidden lg:inline">Cart</span>
             {count > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-mm-blue px-1 text-[11px] font-bold text-white ring-2 ring-white">
+              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-mm-blue-darker px-1 text-[11px] font-bold text-white ring-2 ring-white">
                 {count}
               </span>
             )}
           </Link>
-          <a
-            href={site.phoneHref}
-            className="hidden md:inline-block rounded-full bg-mm-green-dark px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-mm-green-darker transition-colors"
-          >
-            Call {site.phone}
-          </a>
+          <Link to="/checkout" className="btn-primary btn-sm hidden md:inline-flex">
+            <FileText size={14} strokeWidth={2.4} />
+            Request a Quote
+          </Link>
 
           <button
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden inline-flex flex-col justify-center gap-1.5 h-10 w-10"
+            className="inline-flex h-10 w-10 flex-col justify-center gap-1.5 md:hidden"
           >
             <span className={`h-0.5 w-6 bg-mm-ink transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
             <span className={`h-0.5 w-6 bg-mm-ink transition-opacity ${open ? 'opacity-0' : ''}`} />
@@ -141,7 +148,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="md:hidden border-t border-black/5 bg-white max-h-[85vh] overflow-y-auto">
+        <nav className="max-h-[85vh] overflow-y-auto border-t border-black/5 bg-white md:hidden">
           <div className="container-page flex flex-col py-3">
             {links.map((l) => (
               <NavLink
@@ -150,7 +157,7 @@ export default function Navbar() {
                 end={l.to === '/'}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `py-3 text-base font-medium border-b border-black/5 ${isActive ? 'text-mm-blue' : 'text-mm-ink/80'}`
+                  `border-b border-black/5 py-3 text-base font-medium ${isActive ? 'text-mm-blue-darker' : 'text-mm-ink/80'}`
                 }
               >
                 {l.label}
@@ -171,13 +178,13 @@ export default function Navbar() {
                 </button>
               </div>
               {mobileCatsOpen && (
-                <div className="pb-2 pl-2 space-y-1">
+                <div className="space-y-1 pb-2 pl-2">
                   {categories.map((c) => (
                     <Link
                       key={c.slug}
                       to={`/products?category=${encodeURIComponent(c.name)}`}
                       onClick={() => setOpen(false)}
-                      className="block py-1.5 text-sm text-mm-ink/70 hover:text-mm-blue"
+                      className="block py-1.5 text-sm text-mm-ink/70 hover:text-mm-blue-darker"
                     >
                       {c.shortName}
                     </Link>
@@ -185,10 +192,14 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-            <Link to="/cart" onClick={() => setOpen(false)} className="py-3 text-base font-medium text-mm-ink/80 border-b border-black/5">
+            <Link to="/cart" onClick={() => setOpen(false)} className="border-b border-black/5 py-3 text-base font-medium text-mm-ink/80">
               Cart {count > 0 ? `(${count})` : ''}
             </Link>
-            <a href={site.phoneHref} className="mt-4 mb-2 rounded-full bg-mm-green-dark px-5 py-3 text-center text-sm font-semibold text-white hover:bg-mm-green-darker">
+            <Link to="/checkout" onClick={() => setOpen(false)} className="btn-primary mb-2 mt-4">
+              <FileText size={15} strokeWidth={2.4} />
+              Request a Quote
+            </Link>
+            <a href={site.phoneHref} className="btn-outline-dark mb-2">
               Call {site.phone}
             </a>
           </div>

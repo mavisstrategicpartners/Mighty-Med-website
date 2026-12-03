@@ -2,27 +2,42 @@ export default function PageHero({
   eyebrow,
   title,
   description,
+  image,
 }: {
   eyebrow?: string
   title: string
   description?: string
+  /** Optional background photograph, rendered behind a dark gradient wash. */
+  image?: string
 }) {
   return (
-    <section className="relative bg-mm-ink overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 20% 20%, #5bb24a 0, transparent 35%), radial-gradient(circle at 80% 60%, #3f93c4 0, transparent 40%)',
-        }}
-      />
-      <div className="container-page relative py-16 md:py-24 text-center">
+    <section className="relative overflow-hidden bg-mm-ink">
+      {image && (
+        <img
+          src={image}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover opacity-[0.28]"
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-br from-mm-ink via-mm-ink/95 to-mm-blue-darker" />
+      <div className="bg-dot-grid absolute inset-0 opacity-30" />
+      <div className="pointer-events-none absolute -top-24 right-[-10%] h-80 w-80 rounded-full bg-mm-green/25 blur-[90px]" />
+      <div className="pointer-events-none absolute -bottom-24 left-[-10%] h-80 w-80 rounded-full bg-mm-blue/20 blur-[90px]" />
+
+      <div className="container-page relative py-20 text-center md:py-28">
         {eyebrow && (
-          <span className="text-xs font-bold tracking-[0.2em] uppercase text-mm-green">{eyebrow}</span>
+          <span className="eyebrow justify-center text-mm-green">
+            <span className="h-px w-6 bg-mm-green/70" />
+            {eyebrow}
+            <span className="h-px w-6 bg-mm-green/70" />
+          </span>
         )}
-        <h1 className="mt-3 text-3xl md:text-5xl font-extrabold text-white leading-tight">{title}</h1>
+        <h1 className="mx-auto mt-4 max-w-3xl font-heading text-4xl leading-[1.08] text-white md:text-6xl">
+          {title}
+        </h1>
         {description && (
-          <p className="mt-5 text-white/70 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">
             {description}
           </p>
         )}

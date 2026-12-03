@@ -1,6 +1,9 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import SectionHeading from '../components/SectionHeading'
 import { site } from '../data/site'
+import { categories } from '../data/products'
 
 export default function About() {
   return (
@@ -9,6 +12,7 @@ export default function About() {
         eyebrow="About Us"
         title="Supplying the products that keep businesses clean"
         description="Mighty Med is a cleaning and hygiene products supplier based in Linbro Park, Johannesburg."
+        image="/images/hero/chemical.jpg"
       />
 
       <section className="py-16 md:py-24 bg-white">
@@ -51,23 +55,29 @@ export default function About() {
         <div className="container-page">
           <SectionHeading
             eyebrow="Our range"
-            title="Seven categories, one supplier"
+            title={`${categories.length} categories, one supplier`}
             center
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            {[
-              ['Brushware', 'Brooms, mops, brushes, dusters, dustpans, squeegees and window tools.'],
-              ['Chemicals', 'Bathroom, kitchen, floor, laundry, automotive and disinfection chemicals.'],
-              ['Dispensers', 'Soap, air care, toilet and paper dispensers plus hand dryers.'],
-              ['Floor Care', 'Carpet extractors, vacuums, polishers, sweepers and mopping systems.'],
-              ['Paper Products', 'Hand towels, garage rolls, serviettes, tissue and toilet paper.'],
-              ['Accessories & Safety Wear', 'Bins, cloths, scourers, gloves, masks and protective wear.'],
-              ['Environmentally Friendly Range', 'Biodegradable cleaning products including eco detergents.'],
-            ].map(([title, body]) => (
-              <div key={title} className="bg-white rounded-2xl p-6 border border-black/5 shadow-sm">
-                <h2 className="font-bold text-mm-ink mb-2">{title}</h2>
-                <p className="text-sm text-mm-ink/65 leading-relaxed">{body}</p>
-              </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                to={`/products/${c.slug}`}
+                className="card-surface group p-6 transition hover:-translate-y-1"
+              >
+                <span
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white"
+                  style={{ background: `var(--color-${c.color})` }}
+                >
+                  {c.name.charAt(0)}
+                </span>
+                <h2 className="mt-4 font-heading text-lg text-mm-ink">{c.name}</h2>
+                <p className="mt-2 text-sm text-mm-ink/65 leading-relaxed">{c.summary}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-mm-blue-dark">
+                  View range
+                  <ArrowRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
@@ -81,10 +91,10 @@ export default function About() {
             <p className="text-mm-ink/65 mt-1">{site.address}</p>
           </div>
           <div className="flex gap-3">
-            <a href={site.phoneHref} className="rounded-full bg-mm-blue-dark px-6 py-3 font-semibold text-white hover:bg-mm-blue-darker transition-colors">
+            <a href={site.phoneHref} className="btn-primary btn-sm">
               {site.phone}
             </a>
-            <a href={`mailto:${site.email}`} className="rounded-full border-2 border-mm-blue/30 px-6 py-3 font-semibold text-mm-blue-dark hover:bg-mm-blue/5 transition-colors">
+            <a href={`mailto:${site.email}`} className="btn-outline-dark btn-sm">
               Email Us
             </a>
           </div>

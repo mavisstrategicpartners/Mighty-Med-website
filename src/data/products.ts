@@ -66,6 +66,19 @@ export const categories: CategoryInfo[] = CATS.map((c) => ({
   note: c.note,
 }))
 
+/**
+ * A handful of chemical product entries carry their supplier's brand name
+ * verbatim in lowercase (e.g. "sanbax", "mobax") straight from the product
+ * list. This only re-cases those specific entries for display — it never
+ * invents, reorders or alters the underlying name — so they read as proper
+ * nouns rather than looking like a formatting bug. Names that already use
+ * any uppercase letter (the vast majority) are left completely untouched.
+ */
+export function displayName(name: string): string {
+  if (/[A-Z]/.test(name)) return name
+  return name.replace(/[a-z0-9]+/gi, (word) => word.charAt(0).toUpperCase() + word.slice(1))
+}
+
 function codeOf(p: CatProduct, index: number, categorySlug: string): string {
   if (p.code) return p.code.split(/\s*\/\s*/)[0]
   return `${categorySlug.slice(0, 3).toUpperCase()}-${String(index + 1).padStart(3, '0')}`
@@ -81,7 +94,7 @@ export const products: Product[] = CATS.flatMap((cat) =>
     return {
       id,
       sku: codeOf(p, i, cat.slug),
-      name: p.name,
+      name: displayName(p.name),
       category: cat.name,
       categorySlug: cat.slug,
       categoryColor: cat.color,

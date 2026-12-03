@@ -39,6 +39,8 @@ export default function ProductImage({
       alt={alt}
       loading={loading}
       decoding="async"
+      width={400}
+      height={400}
       onError={() => setFailed(true)}
       className={`h-full w-full object-contain ${className}`}
     />

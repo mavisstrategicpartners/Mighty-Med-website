@@ -37,6 +37,7 @@ export default function Gallery() {
         eyebrow="Gallery"
         title="A look at our products"
         description="A selection of the brushware, chemicals, and accessories we supply every day."
+        image="/images/hero/brushware.jpg"
       />
 
       <section className="py-16 md:py-20 bg-white">

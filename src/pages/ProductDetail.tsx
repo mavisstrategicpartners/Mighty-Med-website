@@ -109,16 +109,11 @@ export default function ProductDetail() {
             <div className="mt-6 grid grid-cols-2 gap-3">
               <button
                 onClick={onAdd}
-                className={`rounded-full px-5 py-3 text-sm font-bold uppercase tracking-widest text-white transition ${
-                  added ? 'bg-mm-green-darker' : 'bg-mm-green-dark hover:bg-mm-green-darker'
-                }`}
+                className={`btn-primary ${added ? '!from-mm-green-darker !to-mm-green-darker' : ''}`}
               >
                 {added ? 'Added ✓' : 'Add to Quote'}
               </button>
-              <button
-                onClick={onQuote}
-                className="rounded-full border border-mm-ink bg-white px-5 py-3 text-sm font-bold uppercase tracking-widest text-mm-ink transition hover:bg-mm-ink hover:text-white"
-              >
+              <button onClick={onQuote} className="btn-outline-dark">
                 Quote Now
               </button>
             </div>

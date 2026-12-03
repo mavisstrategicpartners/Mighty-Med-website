@@ -160,10 +160,7 @@ export default function Checkout() {
               />
             </div>
             {err && <p className="rounded-xl bg-mm-red/10 px-4 py-3 text-sm font-semibold text-mm-red">{err}</p>}
-            <button
-              disabled={loading}
-              className="w-full rounded-full bg-mm-green-dark px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-mm-green-darker disabled:opacity-60"
-            >
+            <button disabled={loading} className="btn-primary w-full py-4 disabled:opacity-60">
               {loading ? 'Sending quote…' : 'Send my quote'}
             </button>
             <p className="text-center text-xs text-mm-ink/65">
