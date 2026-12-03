@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ShoppingCart, ChevronDown, FileText } from 'lucide-react'
+import { ShoppingCart, ChevronDown, FileText, ArrowRight } from 'lucide-react'
 import { site } from '../data/site'
-import { categories } from '../data/products'
+import { categories, products as ALL_PRODUCTS } from '../data/products'
 import { useCart } from '../context/CartContext'
 
 const links = [
@@ -34,6 +34,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileCatsOpen, setMobileCatsOpen] = useState(false)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const menuWrapRef = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
   const { count } = useCart()
 
@@ -44,6 +45,31 @@ export default function Navbar() {
   const leaveMenu = () => {
     timeoutRef.current = setTimeout(() => setMenuOpen(false), 180)
   }
+
+  // Close the mega-menu whenever the route changes (e.g. a link was
+  // activated via keyboard Enter, or the user navigated some other way).
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
+
+  // Escape-to-close and click-outside-to-close, only wired up while open.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    const onPointerDown = (e: MouseEvent) => {
+      if (menuWrapRef.current && !menuWrapRef.current.contains(e.target as Node)) {
+        setMenuOpen(false)
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('mousedown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('mousedown', onPointerDown)
+    }
+  }, [menuOpen])
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 shadow-sm backdrop-blur-md">
@@ -56,9 +82,19 @@ export default function Navbar() {
           <NavItem to="/" label="Home" end />
           <NavItem to="/about" label="About Us" />
 
-          <div className="relative" onMouseEnter={enterMenu} onMouseLeave={leaveMenu}>
+          <div
+            ref={menuWrapRef}
+            className="relative"
+            onMouseEnter={enterMenu}
+            onMouseLeave={leaveMenu}
+            onFocus={enterMenu}
+            onBlur={leaveMenu}
+          >
             <NavLink
               to="/products"
+              aria-haspopup="true"
+              aria-expanded={menuOpen}
+              aria-controls="products-mega-menu"
               className={`group relative inline-flex items-center gap-1 text-[15px] font-medium transition-colors ${
                 pathname.startsWith('/products') || menuOpen ? 'text-mm-blue-darker' : 'text-mm-ink/80 hover:text-mm-ink'
               }`}
@@ -71,43 +107,66 @@ export default function Navbar() {
                 }`}
               />
             </NavLink>
-            {menuOpen && (
-              <div className="absolute left-1/2 top-full z-40 mt-4 w-[640px] -translate-x-1/2 rounded-2xl border border-black/5 bg-white p-5 shadow-2xl">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="eyebrow text-mm-ink/50">Shop by category</span>
-                  <Link
-                    to="/products"
-                    onClick={() => setMenuOpen(false)}
-                    className="text-xs font-bold uppercase tracking-widest text-mm-blue-darker hover:underline"
-                  >
-                    View full catalogue →
-                  </Link>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {categories.map((c) => (
-                    <Link
-                      key={c.slug}
-                      to={`/products?category=${encodeURIComponent(c.name)}`}
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-neutral-50"
-                    >
-                      <span
-                        className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-cover bg-center ring-1 ring-black/5"
-                        style={{ backgroundImage: `url(${c.image})` }}
-                        aria-hidden
-                      />
-                      <span>
-                        <span className="flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: `var(--color-${c.color})` }} />
-                          <span className="block text-sm font-semibold text-mm-ink">{c.shortName}</span>
-                        </span>
-                        <span className="mt-0.5 block line-clamp-1 text-xs text-mm-ink/60">{c.summary}</span>
-                      </span>
-                    </Link>
-                  ))}
-                </div>
+
+            <div
+              id="products-mega-menu"
+              role="menu"
+              aria-label="Product categories"
+              aria-hidden={!menuOpen}
+              className={`absolute left-1/2 top-full z-40 mt-3 w-[min(92vw,680px)] origin-top -translate-x-1/2 rounded-2xl border border-black/5 bg-white p-5 shadow-xl ring-1 ring-black/5 transition-all duration-200 ease-out ${
+                menuOpen
+                  ? 'pointer-events-auto translate-y-0 opacity-100'
+                  : 'pointer-events-none -translate-y-1.5 opacity-0'
+              }`}
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="eyebrow text-mm-ink/50">Shop by category</span>
+                <span className="text-xs text-mm-ink/40">{categories.length} categories</span>
               </div>
-            )}
+              <div className="grid grid-cols-4 gap-2.5">
+                {categories.map((c) => (
+                  <Link
+                    key={c.slug}
+                    role="menuitem"
+                    tabIndex={menuOpen ? 0 : -1}
+                    to={`/products?category=${encodeURIComponent(c.name)}`}
+                    onClick={() => setMenuOpen(false)}
+                    className="group/item flex flex-col gap-2 rounded-xl p-2 transition-colors hover:bg-neutral-50"
+                  >
+                    <span
+                      className="block aspect-[4/3] w-full overflow-hidden rounded-lg bg-neutral-100 bg-cover bg-center ring-1 ring-black/5 transition group-hover/item:ring-mm-blue/40"
+                      style={{ backgroundImage: `url(${c.image})` }}
+                      aria-hidden
+                    />
+                    <span className="block">
+                      <span className="block truncate text-[13px] font-semibold leading-tight text-mm-ink">
+                        {c.shortName}
+                      </span>
+                      <span className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-mm-ink/55">
+                        {c.summary}
+                      </span>
+                    </span>
+                  </Link>
+                ))}
+                <Link
+                  role="menuitem"
+                  tabIndex={menuOpen ? 0 : -1}
+                  to="/products"
+                  onClick={() => setMenuOpen(false)}
+                  className="group/item flex flex-col justify-between gap-2 rounded-xl bg-mm-ink p-3 text-white transition-colors hover:bg-mm-ink/90"
+                >
+                  <span className="flex aspect-[4/3] w-full items-center justify-center rounded-lg bg-white/10">
+                    <ArrowRight className="h-5 w-5 transition-transform group-hover/item:translate-x-1" />
+                  </span>
+                  <span className="block">
+                    <span className="block text-[13px] font-semibold leading-tight">View full catalogue</span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-white/60">
+                      {ALL_PRODUCTS.length}+ products
+                    </span>
+                  </span>
+                </Link>
+              </div>
+            </div>
           </div>
 
           <NavItem to="/gallery" label="Gallery" />
