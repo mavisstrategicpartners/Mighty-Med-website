@@ -71,7 +71,7 @@ export default function Checkout() {
         .replace(/^data:application\/pdf;base64,/, '')
 
       try {
-        localStorage.setItem('mightymed:last-quote', JSON.stringify(quotePayload))
+        localStorage.setItem('mightchem:last-quote', JSON.stringify(quotePayload))
       } catch {
         /* ignore */
       }

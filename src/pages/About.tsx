@@ -11,7 +11,7 @@ export default function About() {
       <PageHero
         eyebrow="About Us"
         title="Supplying the products that keep businesses clean"
-        description="Mighty Med is a cleaning and hygiene products supplier based in Linbro Park, Johannesburg."
+        description="Might Chem is a cleaning and hygiene products supplier based in Linbro Park, Johannesburg."
         image="/images/hero/chemical.jpg"
       />
 
@@ -24,7 +24,7 @@ export default function About() {
             />
             <div className="space-y-4 text-mm-ink/70 leading-relaxed text-[15px]">
               <p>
-                Mighty Med supplies a wide range of cleaning, hygiene and safety products across seven
+                Might Chem supplies a wide range of cleaning, hygiene and safety products across seven
                 categories — Brushware, Chemicals, Dispensers, Floor Care equipment, Paper Products,
                 Accessories &amp; Safety Wear, and an Environmentally Friendly range.
               </p>
@@ -42,10 +42,10 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <img src="/images/products/chem-c-gel-1.jpg" alt="Mighty Med chemical product" className="rounded-2xl h-48 w-full object-cover shadow-md" />
-            <img src="/images/products/toilet-brush-set.jpg" alt="Mighty Med brushware" className="rounded-2xl h-48 w-full object-cover shadow-md translate-y-6" />
-            <img src="/images/products/dust-mask-1.jpg" alt="Mighty Med safety wear" className="rounded-2xl h-48 w-full object-cover shadow-md" />
-            <img src="/images/products/chem-rustpro-1.jpg" alt="Mighty Med automotive chemical" className="rounded-2xl h-48 w-full object-cover shadow-md translate-y-6" />
+            <img src="/images/products/chem-c-gel-1.jpg" alt="Might Chem chemical product" className="rounded-2xl h-48 w-full object-cover shadow-md" />
+            <img src="/images/products/toilet-brush-set.jpg" alt="Might Chem brushware" className="rounded-2xl h-48 w-full object-cover shadow-md translate-y-6" />
+            <img src="/images/products/dust-mask-1.jpg" alt="Might Chem safety wear" className="rounded-2xl h-48 w-full object-cover shadow-md" />
+            <img src="/images/products/chem-rustpro-1.jpg" alt="Might Chem automotive chemical" className="rounded-2xl h-48 w-full object-cover shadow-md translate-y-6" />
           </div>
         </div>
       </section>

@@ -66,7 +66,7 @@ export default function Contact() {
             </div>
             <div className="rounded-2xl overflow-hidden border border-black/5 h-64 shadow-sm">
               <iframe
-                title="Mighty Med location"
+                title="Might Chem location"
                 className="w-full h-full"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

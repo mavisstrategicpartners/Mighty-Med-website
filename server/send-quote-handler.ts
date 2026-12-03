@@ -37,7 +37,7 @@ export async function handleSendQuote(req: Request): Promise<Response> {
 
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.QUOTE_TO_EMAIL || 'info@mightymed.co.za'
-  const from = process.env.QUOTE_FROM_EMAIL || 'Mighty Med Quotes <onboarding@resend.dev>'
+  const from = process.env.QUOTE_FROM_EMAIL || 'Might Chem Quotes <onboarding@resend.dev>'
 
   let body: QuoteBody
   try {
@@ -52,7 +52,7 @@ export async function handleSendQuote(req: Request): Promise<Response> {
 
   const html = renderEmailHtml(body)
   const attachments = body.pdfBase64
-    ? [{ filename: `MightyMed-Quote-${body.reference}.pdf`, content: body.pdfBase64 }]
+    ? [{ filename: `MightChem-Quote-${body.reference}.pdf`, content: body.pdfBase64 }]
     : undefined
 
   const replyTo = body.customer?.email && isEmail(body.customer.email) ? body.customer.email : undefined
@@ -82,7 +82,7 @@ export async function handleSendQuote(req: Request): Promise<Response> {
         .send({
           from,
           to: replyTo,
-          subject: `Your Mighty Med quotation · ${body.reference}`,
+          subject: `Your Might Chem quotation · ${body.reference}`,
           html: renderCustomerCopy(body),
           attachments,
         })
@@ -126,7 +126,7 @@ function renderEmailHtml(b: QuoteBody) {
   return `<div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:auto;color:#1C2430">
     <div style="background:#1C2430;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0">
       <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#5BB24A">New quote request</div>
-      <div style="font-size:22px;font-weight:800;margin-top:4px">Mighty Med · ${esc(b.reference)}</div>
+      <div style="font-size:22px;font-weight:800;margin-top:4px">Might Chem · ${esc(b.reference)}</div>
     </div>
     <div style="background:#fff;padding:20px 24px;border:1px solid #eee;border-top:0;border-radius:0 0 12px 12px">
       <h3 style="margin:0 0 8px">Customer</h3>
@@ -157,14 +157,14 @@ function renderEmailHtml(b: QuoteBody) {
 function renderCustomerCopy(b: QuoteBody) {
   return `<div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:auto;color:#1C2430">
     <div style="background:#1C2430;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0">
-      <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#5BB24A">Mighty Med</div>
+      <div style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#5BB24A">Might Chem</div>
       <div style="font-size:22px;font-weight:800;margin-top:4px">Thanks for your enquiry</div>
     </div>
     <div style="background:#fff;padding:20px 24px;border:1px solid #eee;border-top:0;border-radius:0 0 12px 12px">
       <p>Hi ${esc(b.customer?.name || 'there')},</p>
       <p>We've received your quotation request <b>${esc(b.reference)}</b> and our team will get back to you shortly.</p>
       <p>Your PDF quote is attached for your records.</p>
-      <p style="margin-top:24px">— The Mighty Med team</p>
+      <p style="margin-top:24px">— The Might Chem team</p>
       <p style="color:#888;font-size:12px">info@mightymed.co.za</p>
     </div>
   </div>`

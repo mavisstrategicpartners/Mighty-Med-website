@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Mighty Med',
+  name: 'Might Chem',
   tagline: 'Cleaning & Hygiene Supplies',
   address: 'Lincorp Industrial Park, Unit 4a, 21 1st Road, Linbro Park, 2090',
   email: 'Info@mightymed.co.za',

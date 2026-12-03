@@ -32,14 +32,14 @@ export async function buildQuotePdf(quote: QuoteInput) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' })
   const pageW = doc.internal.pageSize.getWidth()
 
-  // Header band — Mighty Med blue
+  // Header band — Might Chem blue
   doc.setFillColor(28, 36, 48) // mm-ink
   doc.rect(0, 0, pageW, 110, 'F')
 
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(28)
-  doc.text('Mighty Med', 40, 60)
+  doc.text(site.name, 40, 60)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(11)
   doc.setTextColor(91, 178, 74) // mm-green
@@ -139,14 +139,14 @@ export async function buildQuotePdf(quote: QuoteInput) {
   )
   doc.setTextColor(63, 147, 196)
   doc.setFont('helvetica', 'bold')
-  doc.text('Mighty Med  ·  Cleaning & Hygiene Supplies', 40, finalY + 150)
+  doc.text(`${site.name}  ·  Cleaning & Hygiene Supplies`, 40, finalY + 150)
 
   return doc
 }
 
 export async function downloadQuote(quote: QuoteInput) {
   const doc = await buildQuotePdf(quote)
-  const filename = `MightyMed-Quote-${quote.reference}.pdf`
+  const filename = `MightChem-Quote-${quote.reference}.pdf`
   const blob = doc.output('blob')
   const pdfBlob = blob.type === 'application/pdf' ? blob : new Blob([blob], { type: 'application/pdf' })
   const url = URL.createObjectURL(pdfBlob)

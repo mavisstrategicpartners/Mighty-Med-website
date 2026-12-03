@@ -30,7 +30,7 @@ interface CartCtx {
   total: number
 }
 const Ctx = createContext<CartCtx | null>(null)
-const KEY = 'mightymed:cart'
+const KEY = 'mightchem:cart'
 
 export const productIdOf = (i: Pick<CartItem, 'id' | 'productId'>) => i.productId || i.id
 

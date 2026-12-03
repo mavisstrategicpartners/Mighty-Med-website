@@ -26,7 +26,7 @@ export default function Success() {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem('mightymed:last-quote')
+      const raw = localStorage.getItem('mightchem:last-quote')
       if (raw) setQuote(JSON.parse(raw))
     } catch {
       /* ignore */

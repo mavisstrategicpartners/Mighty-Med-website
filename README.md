@@ -1,6 +1,6 @@
-# Mighty Med Website
+# Might Chem Website
 
-A full website for Mighty Med, a cleaning, hygiene and safety products supplier in Linbro Park,
+A full website for Might Chem, a cleaning, hygiene and safety products supplier in Linbro Park,
 Johannesburg. Built from the company's own product catalogue and product photography.
 
 ## Tech stack
@@ -8,18 +8,18 @@ Johannesburg. Built from the company's own product catalogue and product photogr
 - **React 19 + TypeScript** — component-based UI
 - **Vite** — build tool and dev server
 - **React Router** — client-side routing (Home, About, Products, category pages, Gallery, Contact)
-- **Tailwind CSS v4** — styling, using a custom Mighty Med colour theme matched to the catalogue's
+- **Tailwind CSS v4** — styling, using a custom Might Chem colour theme matched to the catalogue's
   brand colours and category colours
 
 ## Project structure
 
 ```
-mightymed-site/
+mightchem-site/
 ├── public/
 │   ├── images/
 │   │   ├── brand/        # Logo, icon and favicons (extracted from the catalogue)
 │   │   ├── hero/         # Category banner background photos (from the catalogue's section pages)
-│   │   └── products/     # Real product photography supplied by Mighty Med
+│   │   └── products/     # Real product photography supplied by Might Chem
 │   ├── _redirects        # Netlify SPA routing rule
 ├── src/
 │   ├── components/       # Navbar, Footer, ProductCard, CategoryCard, PageHero, etc.
@@ -88,7 +88,7 @@ be configured to serve `index.html` for all routes:
   visitor needing an email client, or saved somewhere), connect a form service such as
   [Formspree](https://formspree.io) or [EmailJS](https://www.emailjs.com) — both have free tiers and
   only need a small change to `src/pages/Contact.tsx`.
-- **Domain & hosting**: the site isn't live anywhere yet — it needs a domain (e.g. mightymed.co.za)
+- **Domain & hosting**: the site isn't live anywhere yet — it needs a domain (e.g. mightchem.co.za)
   pointed at whichever host you choose.
 - **Full catalogue / pricing**: the Products pages show a representative selection from each
   category using your real product photos. For the full line of ~200 SKUs with pricing, the current

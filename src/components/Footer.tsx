@@ -9,7 +9,7 @@ export default function Footer() {
         <div>
           <img
             src="/images/brand/mightymed-logo.png"
-            alt="Mighty Med logo"
+            alt="Might Chem logo"
             className="h-10 w-auto mb-4 brightness-0 invert opacity-90"
           />
           <p className="text-sm leading-relaxed text-white/60">
@@ -55,7 +55,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-page py-5 text-xs text-white/50 flex flex-col sm:flex-row gap-2 justify-between">
-          <span>&copy; {new Date().getFullYear()} Mighty Med. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Might Chem. All rights reserved.</span>
           <span>Website by Mavis Strategic Partners</span>
         </div>
       </div>

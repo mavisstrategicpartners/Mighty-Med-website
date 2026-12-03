@@ -60,7 +60,7 @@ export default function Home() {
               and running.
             </h1>
             <p className="mt-6 max-w-md text-base leading-relaxed text-white/75 md:text-lg">
-              Mighty Med supplies brushware, chemicals, dispensers, floor care equipment, paper products and
+              Might Chem supplies brushware, chemicals, dispensers, floor care equipment, paper products and
               safety wear to businesses across South Africa.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
@@ -87,20 +87,20 @@ export default function Home() {
             <div className="relative mx-auto aspect-[4/5] max-w-[18rem] lg:max-w-[23rem]">
               <img
                 src="/images/products/chem-sanbax.jpg"
-                alt="Mighty Med chemical and disinfectant range"
+                alt="Might Chem chemical and disinfectant range"
                 className="absolute inset-0 h-full w-full rounded-[1.75rem] object-cover shadow-[0_35px_70px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
               />
               <div className="absolute -left-3 top-10 w-28 -rotate-6 rounded-2xl bg-white p-2 shadow-2xl transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-0 lg:w-36">
                 <img
                   src="/images/products/platform-brooms.jpg"
-                  alt="Mighty Med brushware"
+                  alt="Might Chem brushware"
                   className="h-16 w-full rounded-xl object-cover lg:h-24"
                 />
               </div>
               <div className="absolute -right-2 bottom-28 w-24 rotate-3 rounded-2xl bg-white p-2 shadow-2xl transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-0 lg:w-32">
                 <img
                   src="/images/products/glove-nitrile-blue-1.jpg"
-                  alt="Mighty Med safety gloves"
+                  alt="Might Chem safety gloves"
                   className="h-14 w-full rounded-xl object-cover lg:h-20"
                 />
               </div>
@@ -150,7 +150,7 @@ export default function Home() {
       <section className="bg-neutral-50 py-16 md:py-24">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Why Mighty Med"
+            eyebrow="Why Might Chem"
             title="Why businesses choose us"
             description="We make sourcing cleaning and hygiene supplies simple, reliable and consistent."
           />

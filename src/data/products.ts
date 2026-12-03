@@ -11,7 +11,7 @@ export interface Product {
   category: string // category display name
   categorySlug: string
   categoryColor: string
-  price: number // 0 = "Request Quote" (Mighty Med does not publish unit prices)
+  price: number // 0 = "Request Quote" (Might Chem does not publish unit prices)
   image: string
   description?: string
   specs?: Record<string, string>

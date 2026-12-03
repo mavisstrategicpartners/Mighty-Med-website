@@ -6,7 +6,7 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string
 if (!url || !key) {
   // eslint-disable-next-line no-console
   console.warn(
-    '[mighty-med] Missing VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY — quotes will not be saved to the database until these are set.',
+    '[might-chem] Missing VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY — quotes will not be saved to the database until these are set.',
   )
 }
 
