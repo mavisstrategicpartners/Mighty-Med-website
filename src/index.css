@@ -58,19 +58,19 @@ h1, h2, h3, h4, h5 {
     @apply px-5 py-2.5 text-xs;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 bg-gradient-to-r from-mm-green-dark to-mm-blue-dark text-white shadow-[0_8px_24px_-6px_rgba(42,111,156,0.55)] hover:shadow-[0_12px_30px_-6px_rgba(42,111,156,0.65)] hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 bg-gradient-to-r from-mm-green-dark to-mm-blue-dark text-white shadow-[0_8px_24px_-6px_rgba(42,111,156,0.55)] hover:shadow-[0_12px_30px_-6px_rgba(42,111,156,0.65)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-blue/50 focus-visible:ring-offset-2;
   }
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 bg-white text-mm-blue-darker shadow-[0_8px_24px_-8px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.35)] hover:-translate-y-0.5;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 bg-white text-mm-blue-darker shadow-[0_8px_24px_-8px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70;
   }
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 border-2 border-white/40 text-white hover:border-white hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 border-2 border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70;
   }
   .btn-outline-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 border-2 border-mm-ink/15 text-mm-ink hover:border-mm-ink hover:bg-mm-ink hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 border-2 border-mm-ink/15 text-mm-ink hover:border-mm-ink hover:bg-mm-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-ink/40 focus-visible:ring-offset-2;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 bg-transparent text-mm-ink/70 hover:text-mm-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition-all duration-200 bg-transparent text-mm-ink/70 hover:text-mm-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mm-ink/30;
   }
 
   .card-surface {
@@ -82,6 +82,12 @@ h1, h2, h3, h4, h5 {
 .bg-dot-grid {
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   background-size: 22px 22px;
+}
+
+/* Soft top-down light sheen for dark hero sections — adds depth without
+   competing decorative shapes or motion. */
+.bg-hero-sheen {
+  background-image: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255, 255, 255, 0.10), transparent 60%);
 }
 
 /* Horizontal auto-scrolling strip (category marquee) */
