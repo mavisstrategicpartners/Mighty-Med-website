@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Boxes, ShieldCheck, Building2, HeadsetIcon, Sparkles } from 'lucide-react'
+import { ArrowRight, Boxes, ShieldCheck, Building2, HeadsetIcon } from 'lucide-react'
 import { categories } from '../data/categories'
 import { products } from '../data/products'
 import { site } from '../data/site'
@@ -105,7 +105,6 @@ export default function Home() {
                 />
               </div>
               <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 shadow-xl">
-                <Sparkles size={16} className="text-mm-green-dark" />
                 <span className="text-xs font-bold uppercase tracking-wider text-mm-ink">Trusted business supplier</span>
               </div>
             </div>
