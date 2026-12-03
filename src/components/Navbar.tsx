@@ -75,7 +75,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 shadow-sm backdrop-blur-md">
       <div className="container-page flex h-20 items-center justify-between">
         <NavLink to="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
-          <img src="/images/brand/mightymed-logo.png" alt="Might Chem logo" className="h-10 w-auto md:h-12" />
+          <img src="/images/brand/mightchem-logo.png" alt="Might Chem logo" className="h-10 w-auto md:h-12" />
         </NavLink>
 
         <nav className="hidden items-center gap-9 md:flex">

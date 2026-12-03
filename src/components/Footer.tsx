@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container-page py-14 grid gap-10 md:grid-cols-4">
         <div>
           <img
-            src="/images/brand/mightymed-logo.png"
+            src="/images/brand/mightchem-logo.png"
             alt="Might Chem logo"
             className="h-10 w-auto mb-4 brightness-0 invert opacity-90"
           />
