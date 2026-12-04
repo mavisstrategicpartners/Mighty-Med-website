@@ -410,7 +410,7 @@ export const categories: Category[] = [
     color: 'mm-green-dark',
     summary:
       'A dedicated range of biodegradable, eco-conscious cleaning products including handwasheco, laundryeco, geneco and disheco.',
-    heroImage: '/images/hero/chemical.jpg',
+    heroImage: '/images/hero/ecofriendly.jpg',
     products: [
       { name: 'disheco', description: 'A concentrated dishwashing liquid with a lemon fragrance, mild on the skin and safe to use on all surfaces. Available in 1L, 5L & 25L.' },
       { name: 'handwasheco', description: 'A blend of soaps with deep-cleaning and refreshing properties for personal hygiene. Available in 1L, 5L & 25L.' },
