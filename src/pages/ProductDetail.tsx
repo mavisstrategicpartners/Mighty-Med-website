@@ -85,7 +85,7 @@ export default function ProductDetail() {
 
       <section className="container-page py-10 md:py-16">
         <div className="grid gap-10 md:grid-cols-2">
-          <div className="flex h-80 items-center justify-center rounded-3xl bg-neutral-50 p-6 ring-1 ring-black/5 md:h-[420px]">
+          <div className="flex h-80 items-center justify-center rounded-3xl bg-white p-6 ring-1 ring-black/5 md:h-[420px]">
             <ProductImage src={product.image} alt={product.name} loading="eager" />
           </div>
           <div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ImageOff } from 'lucide-react'
 
 interface Props {
   src?: string | null
@@ -27,8 +28,11 @@ export default function ProductImage({
 
   if (!src || failed) {
     return (
-      <div className="flex h-full w-full items-center justify-center rounded-xl bg-neutral-100 text-mm-ink/65">
-        <span className={`${fallbackText} uppercase tracking-widest`}>No image</span>
+      <div
+        className={`flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-mm-ink/15 bg-neutral-100 text-mm-ink/50 ${fallbackText}`}
+      >
+        <ImageOff className="h-[1.6em] w-[1.6em]" strokeWidth={1.5} aria-hidden />
+        <span className="font-semibold uppercase tracking-widest text-mm-ink/60">No image</span>
       </div>
     )
   }
